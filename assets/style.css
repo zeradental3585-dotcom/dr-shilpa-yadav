@@ -557,6 +557,32 @@ body.nav-open{overflow:hidden}
 .risk-card p{color:var(--ink-soft);font-size:.94rem;margin:0}
 
 .photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+.photo-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+@media (max-width:860px){.photo-grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.photo-grid-3{grid-template-columns:1fr}}
+.photo-grid-3 img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%;display:block}
+
+/* ---------- Real case result (replaces the honest placeholder once photos exist) ---------- */
+.case-result{
+  display:flex;gap:28px;align-items:center;flex-wrap:wrap;
+  background:var(--paper-warm);border:1px solid var(--gold-light);border-radius:var(--radius);
+  padding:28px 30px;
+}
+.case-result img{
+  width:200px;flex:none;border-radius:calc(var(--radius) - 6px);box-shadow:var(--shadow);
+}
+.case-result .case-caption{flex:1;min-width:220px}
+.case-result .case-caption h3{margin-bottom:6px;font-size:1.1rem}
+.case-result .case-caption p{color:var(--ink-soft);margin:0 0 8px;font-size:.95rem}
+.case-result .case-caption .consent-note{font-size:.82rem;color:var(--ink-soft);opacity:.85;margin:0}
+@media (max-width:560px){.case-result{padding:20px 18px;flex-direction:column;text-align:center}.case-result img{width:170px}}
+
+/* ---------- Real patient-testimonial video (portrait phone recording) ---------- */
+.testimonial-video{
+  max-width:320px;margin:28px auto 0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+  border:1px solid var(--line);background:#000;
+}
+.testimonial-video video{display:block;width:100%;height:auto}
 
 .compare-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:36px;border-radius:var(--radius);box-shadow:var(--shadow)}
 table.compare{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
@@ -850,12 +876,12 @@ footer a:hover{color:#fff}
 
 /* ---------- Mobile swipeable carousels (risk cards, reviews, photos) ---------- */
 @media (max-width:720px){
-  .risk-grid,.review-grid,.photo-grid{
+  .risk-grid,.review-grid,.photo-grid,.photo-grid-3{
     display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
     gap:16px;margin:8px -24px 0;padding:6px 24px 16px;scrollbar-width:none;
   }
-  .risk-grid::-webkit-scrollbar,.review-grid::-webkit-scrollbar,.photo-grid::-webkit-scrollbar{display:none}
-  .risk-grid>*,.review-grid>*,.photo-grid>*{flex:0 0 82%;scroll-snap-align:center}
+  .risk-grid::-webkit-scrollbar,.review-grid::-webkit-scrollbar,.photo-grid::-webkit-scrollbar,.photo-grid-3::-webkit-scrollbar{display:none}
+  .risk-grid>*,.review-grid>*,.photo-grid>*,.photo-grid-3>*{flex:0 0 82%;scroll-snap-align:center}
 }
 
 /* ---------- Animated count-up numbers ---------- */
